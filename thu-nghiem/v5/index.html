@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DG BUILD – Bản xem thử v5</title>
@@ -225,6 +225,31 @@ html:not(.js) .man .w{opacity:1}
 .dsp em,.it{text-transform:inherit}
 .hero h1{font-size:clamp(42px,8.4vw,156px)}
 .sc-cta{background:var(--red)}.sc-cta p{color:#fff}.sc-cta .go{opacity:1;transform:none}.sc-cta:hover{background:var(--red-d)}
+
+/* ===== v5.1: đậm đầu trang và công trình ===== */
+.hero-img img{filter:brightness(.62) contrast(1.12) saturate(1.08)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,8,.88) 0%,rgba(8,8,8,.62) 42%,rgba(8,8,8,.12) 78%),linear-gradient(0deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,0) 46%)}
+.hero::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--red);z-index:3}
+.hero-copy{z-index:2}
+.hero .eyebrow{color:#fff;font-weight:600;letter-spacing:.2em;display:inline-flex;align-items:center;gap:14px}
+.hero .eyebrow::before{content:"";width:44px;height:3px;background:var(--red2)}
+.hero h1{font-weight:700;text-shadow:0 2px 40px rgba(0,0,0,.45)}
+.hero .sub p{color:#fff;font-weight:400}
+.hero .scroll{color:#fff}
+/* công trình */
+.hz{background:linear-gradient(180deg,#0B0B0B 0,#1B1B1B 9%,#1B1B1B 100%);border-top:4px solid var(--red)}
+.pn-intro .eyebrow{color:var(--red2);font-weight:600}
+.pn-intro h2{font-size:clamp(40px,5.6vw,96px)}
+.pn-intro p{color:#E4E0D8}
+.pn-top .num{font:700 clamp(64px,7vw,120px)/.9 var(--sans);letter-spacing:-.05em;color:var(--red2);-webkit-text-stroke:0}
+.pn-ph{box-shadow:16px 16px 0 var(--red);outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+.pn-meta h3{font-size:clamp(26px,2.6vw,42px);font-weight:700;color:#fff}
+.pn-meta .st{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:9px 16px;font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pn-meta .st b{background:#fff!important}
+.pn-meta .d{color:#E4E0D8;font-size:15px}
+.hz-bar{background:rgba(255,255,255,.25);height:2px}.hz-bar i{height:2px;background:var(--red2)}
+.pn-ph{margin:0 16px 34px 0}
+.pn-meta{padding-top:6px}
 </style>
 </head>
 <body>
