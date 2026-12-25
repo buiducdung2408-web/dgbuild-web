@@ -283,6 +283,18 @@ html:not(.js) .man .w{opacity:1}
 @media(max-width:900px){.pj-h{display:block}.pj-cnt{margin-top:20px}
  .pj-c,.pj-c.rev{position:relative;top:auto;grid-template-columns:1fr;min-height:0;box-shadow:none}
  .pj-c.rev .pj-img{order:0}.pj-img{aspect-ratio:4/3}.pj-n{font-size:64px;top:12px}.pj-info .eyebrow{margin-top:56px}}
+
+/* v5.4: bỏ xếp chồng khi cuộn, ảnh căn giữa đều */
+.pj-c,.pj-c.rev{position:relative;top:auto;min-height:0;box-shadow:none;align-items:stretch}
+.pj-img{aspect-ratio:5/4;min-height:0}
+.pj-info{padding-block:clamp(24px,3vw,48px)}
+.pj-c{margin-bottom:clamp(40px,6vw,80px)}
+@media(max-width:900px){.pj-img{aspect-ratio:4/3}}
+
+.pj-c,.pj-c.rev{min-height:clamp(560px,50vw,700px)}
+.pj-img{aspect-ratio:auto;min-height:0;height:auto}
+.pj-c>.pj-img,.pj-c>.pj-info{min-width:0}
+@media(max-width:900px){.pj-c,.pj-c.rev{min-height:0}.pj-img{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -307,13 +319,13 @@ html:not(.js) .man .w{opacity:1}
 <section class="pj" id="cong-trinh" aria-label="Công trình thực tế">
   <div class="pj-h rv"><div><p class="eyebrow">Công trình thực tế</p><h2 class="dsp">Ba ngôi nhà,<br><em>ba câu chuyện.</em></h2></div><div class="pj-cnt"><b>03</b><span>công trình<br>tại KĐT HUD Nha Trang</span></div></div>
   <div class="pj-list"><article class="pj-c" style="--i:0">
-  <a class="pj-img" href="cong-trinh/nha-lo-pho-vo-van-kiet-hud-nha-trang.html" tabindex="-1" aria-hidden="true"><img src="assets/cong-trinh/ck-the.webp" width="1200" height="743" alt="Nhà lô phố đường Võ Văn Kiệt KĐT HUD Nha Trang do DG BUILD cải tạo trọn gói" loading="lazy" style="object-position:50% 50%"></a>
+  <a class="pj-img" href="cong-trinh/nha-lo-pho-vo-van-kiet-hud-nha-trang.html" tabindex="-1" aria-hidden="true"><img src="assets/cong-trinh/ck-the.webp" width="1200" height="743" alt="Nhà lô phố đường Võ Văn Kiệt KĐT HUD Nha Trang do DG BUILD cải tạo trọn gói" loading="lazy" style="object-position:36% 50%"></a>
   <div class="pj-info"><span class="pj-n" aria-hidden="true">01</span><p class="eyebrow">Công trình thực tế · Ảnh thật</p><h3>Nhà lô phố<br>Võ Văn Kiệt</h3><span class="pj-st"><b></b>Đã bàn giao</span><dl><div class="r"><dt>Diện tích</dt><dd>600 m²</dd></div><div class="r"><dt>Quy mô</dt><dd>4 tầng</dd></div><div class="r"><dt>Hạng mục</dt><dd>Cải tạo trọn gói</dd></div><div class="r"><dt>Khu vực</dt><dd>KĐT HUD Nha Trang</dd></div><div class="r"><dt>Công năng</dt><dd>Văn phòng kết hợp căn hộ cho thuê</dd></div></dl><a class="pj-go" href="cong-trinh/nha-lo-pho-vo-van-kiet-hud-nha-trang.html">Xem chi tiết công trình <i aria-hidden="true">→</i></a></div>
 </article><article class="pj-c rev" style="--i:1">
   <a class="pj-img" href="cong-trinh/biet-thu-hien-dai-hud-nha-trang.html" tabindex="-1" aria-hidden="true"><img src="assets/cong-trinh/bt16-the.webp" width="1200" height="743" alt="Biệt thự hiện đại KĐT HUD Nha Trang do DG BUILD thi công trọn gói" loading="lazy" style="object-position:50% 50%"></a>
   <div class="pj-info"><span class="pj-n" aria-hidden="true">02</span><p class="eyebrow">Công trình thực tế · Ảnh thật</p><h3>Biệt thự<br>hiện đại</h3><span class="pj-st"><b></b>Đã bàn giao</span><dl><div class="r"><dt>Diện tích</dt><dd>330 m²</dd></div><div class="r"><dt>Quy mô</dt><dd>3 tầng 1 tum</dd></div><div class="r"><dt>Hạng mục</dt><dd>Trọn gói</dd></div><div class="r"><dt>Khu vực</dt><dd>KĐT HUD Nha Trang</dd></div><div class="r"><dt>Công năng</dt><dd>Kết hợp kinh doanh cà phê và căn hộ</dd></div></dl><a class="pj-go" href="cong-trinh/biet-thu-hien-dai-hud-nha-trang.html">Xem chi tiết công trình <i aria-hidden="true">→</i></a></div>
 </article><article class="pj-c" style="--i:2">
-  <a class="pj-img" href="cong-trinh/biet-thu-tan-co-dien-hud-nha-trang.html" tabindex="-1" aria-hidden="true"><img src="assets/cong-trinh/hud-thi-cong-1-the.webp" width="1050" height="1120" alt="Biệt thự tân cổ điển đang thi công tại KĐT HUD Nha Trang" loading="lazy" style="object-position:50% 0%"></a>
+  <a class="pj-img" href="cong-trinh/biet-thu-tan-co-dien-hud-nha-trang.html" tabindex="-1" aria-hidden="true"><img src="assets/cong-trinh/hud-thi-cong-1-the.webp" width="1050" height="1120" alt="Biệt thự tân cổ điển đang thi công tại KĐT HUD Nha Trang" loading="lazy" style="object-position:50% 12%"></a>
   <div class="pj-info"><span class="pj-n" aria-hidden="true">03</span><p class="eyebrow">Công trình thực tế · Ảnh thật</p><h3>Biệt thự<br>tân cổ điển</h3><span class="pj-st go"><b></b>Đang thi công</span><dl><div class="r"><dt>Khu vực</dt><dd>KĐT HUD Nha Trang</dd></div><div class="r"><dt>Loại hình</dt><dd>Biệt thự tân cổ điển</dd></div></dl><a class="pj-go" href="cong-trinh/biet-thu-tan-co-dien-hud-nha-trang.html">Xem chi tiết công trình <i aria-hidden="true">→</i></a></div>
 </article></div>
   <div class="hz-bar" aria-hidden="true" style="display:none"><i></i></div>
