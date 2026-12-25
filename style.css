@@ -49,3 +49,5 @@
 .collection-category-links a::after{top:8px;left:8px}
 .collection-category-links a::after{white-space:nowrap}
 @media(max-width:700px){.collection-category-links a::after{font-size:9px;padding:2px 5px;top:6px;left:6px}.collection-card:not([data-real]) .design-picture::after{font-size:10px}}
+
+.signature-slide .ai-tag{left:auto;right:14px;top:14px;z-index:6}
