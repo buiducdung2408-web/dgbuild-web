@@ -409,6 +409,28 @@ section.man.in .w.acc{background-size:100% .09em}
 .man::before{content:"DG";position:absolute;right:-2vw;top:50%;transform:translateY(calc(-50% + var(--py,0px)));font:800 clamp(240px,34vw,560px)/1 var(--sans);color:rgba(255,255,255,.05);letter-spacing:-.06em;pointer-events:none;will-change:transform}
 .man-st{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.js section.man .eyebrow,.js section.man .man-sub,.js section.man .man-p>div{opacity:1;transform:none}.js section.man .man-bar{transform:none}.js section.man .big .w{opacity:1}section.man .w.acc{background-size:100% .09em}}
+
+/* ===== v5.11: lấp khoảng trống khối Quan điểm ===== */
+section.man.light .man-st{padding-block:clamp(56px,6.5vw,100px)}
+.man-fact{margin:clamp(26px,3vw,44px) 0 0;display:grid;gap:0}
+.man-fact>div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.28);font-size:14px;line-height:1.4}
+.man-fact>div:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.man-fact dt{font:600 11px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.man-fact dd{margin:0;color:#fff;font-weight:500}
+.man-fact a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
+.man-tags{list-style:none;margin:clamp(36px,4.5vw,64px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.man-tags li{padding:10px 18px;border:1px solid rgba(255,255,255,.4);font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;transition:background .4s var(--soft),color .4s var(--soft),border-color .4s}
+.man-tags li:hover{background:#fff;color:var(--red);border-color:#fff}
+.man-p{margin-top:clamp(32px,4vw,56px)}
+.js section.man .man-fact>div,.js section.man .man-tags li{opacity:0;transform:translateY(18px);transition:opacity .7s var(--soft),transform .7s var(--soft),background .4s var(--soft),color .4s var(--soft),border-color .4s}
+.js section.man.in .man-fact>div,.js section.man.in .man-tags li{opacity:1;transform:none}
+.js section.man.in .man-fact>div:nth-child(1){transition-delay:.5s}
+.js section.man.in .man-fact>div:nth-child(2){transition-delay:.62s}
+.js section.man.in .man-fact>div:nth-child(3){transition-delay:.74s}
+.js section.man.in .man-fact>div:nth-child(4){transition-delay:.86s}
+.js section.man.in .man-tags li:nth-child(n){transition-delay:calc(1s + var(--k,0)*60ms)}
+@media(max-width:900px){.man-fact>div{grid-template-columns:110px 1fr}}
+@media(prefers-reduced-motion:reduce){.js section.man .man-fact>div,.js section.man .man-tags li{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -449,12 +471,20 @@ section.man.in .w.acc{background-size:100% .09em}
 <section class="light man" id="tuyen-ngon" aria-label="Quan điểm">
   <div class="man-st">
     <div class="man-g">
-      <div class="man-l"><p class="eyebrow">Quan điểm của DG BUILD</p><span class="man-bar" aria-hidden="true"></span></div>
+      <div class="man-l"><p class="eyebrow">Quan điểm của DG BUILD</p><span class="man-bar" aria-hidden="true"></span>
+        <dl class="man-fact">
+          <div><dt>Khu vực</dt><dd>Nha Trang, Khánh Hòa</dd></div>
+          <div><dt>Giờ làm việc</dt><dd>07:30 – 17:30, Thứ Hai – Thứ Bảy</dd></div>
+          <div><dt>Hotline / Zalo</dt><dd><a href="tel:0988699170">0988 699 170</a></dd></div>
+          <div><dt>Dự toán sơ bộ</dt><dd>Miễn phí</dd></div>
+        </dl>
+      </div>
       <div class="man-r">
         <p class="big" id="manTxt">Một ngôi nhà bền không bắt đầu từ lớp hoàn thiện, mà từ [[nền móng đúng,]] hạng mục rõ ràng và vật tư minh bạch.</p>
         <p class="man-sub">Công trình cần đứng vững cùng nắng gió Nha Trang. Đó là điều DG BUILD cân nhắc ngay từ bản vẽ đầu tiên.</p>
       </div>
     </div>
+    <ul class="man-tags" aria-label="Dịch vụ của DG BUILD"><li>Thiết kế nhà ở</li><li>Thi công phần thô</li><li>Xây nhà trọn gói</li><li>Sửa chữa, cải tạo</li><li>Thiết kế thi công nội thất</li><li>Tư vấn, giám sát</li><li>Lập dự toán</li></ul>
     <div class="man-p">
       <div><b>01</b><h3>Nền móng đúng</h3><p>Phương án thiết kế và biện pháp thi công bám theo điều kiện khu đất.</p></div>
       <div><b>02</b><h3>Hạng mục rõ ràng</h3><p>Phạm vi, khối lượng và tiến độ được thống nhất trên hồ sơ.</p></div>
@@ -572,6 +602,8 @@ if(rm||!('IntersectionObserver' in window)){m.classList.add('in');return}
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){m.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(m);
 if(innerWidth>700)addEventListener('scroll',function(){var r=m.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)m.style.setProperty('--py',((r.top/innerHeight)*60).toFixed(1)+'px')},{passive:true});
 })();
+
+(function(){[].forEach.call(document.querySelectorAll('.man-tags li'),function(l,i){l.style.setProperty('--k',i)})})();
 </script>
 </body>
 </html>
