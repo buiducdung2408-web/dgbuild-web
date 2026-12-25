@@ -112,3 +112,6 @@
 .bg-steps li:last-child::before{background:var(--red);border-color:var(--red)}
 .bg-pre{margin:0 0 12px;padding:12px 16px;border:1px solid var(--line);font-size:14px;color:var(--mute)}
 .bg-last{border-color:rgba(194,58,51,.55)}
+
+/* font: mọi ô nhập kế thừa Be Vietnam Pro (ô chọn tệp trước đây rơi về Arial) */
+.bg input,.bg select,.bg textarea,.bg button,input[type=file],input[type=file]::file-selector-button{font-family:inherit}
