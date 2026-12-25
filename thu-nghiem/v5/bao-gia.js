@@ -53,6 +53,8 @@ function collect(){
  p.tum=$('tum').value.trim();p.san_thuong=$('st').value.trim();
  if(p.tum&&isNaN(num(p.tum)))bad('tum','Diện tích tum chưa đúng.');
  if(p.san_thuong&&isNaN(num(p.san_thuong)))bad('st','Diện tích sân thượng chưa đúng.');
+ p.loai_cong_trinh=radio('loai_ct');p.nguon=NGUON;
+ if(!p.loai_cong_trinh)bad('bgLoai','Chọn loại công trình.');
  p.mai=radio('mai');p.mai_vat_lieu=$('maiVl').value;p.mong=radio('mong');p.nen=radio('nen');p.ep_coc=$('ep').value;p.vi_tri=radio('vi_tri');p.goi=radio('goi');
  if(!p.mai)bad('bgMai','Chọn loại mái.');
  if((p.mai==='Mái Nhật'||p.mai==='Mái Thái')&&!p.mai_vat_lieu)bad('maiVl','Chọn vật liệu lợp mái.');
@@ -144,6 +146,21 @@ F.addEventListener('submit',function(ev){
   });
  }).catch(function(err){if(err&&/lớn hơn|Không đọc/.test(err.message)){clearTimeout(tm);btn.disabled=false;st.className='bg-st bg-err';st.textContent=err.message+'. Vui lòng chọn tệp nhỏ hơn.';return}fail()});
 });
+/* ---- nguồn vào và điền sẵn (không đưa thông tin cá nhân lên địa chỉ trang) ---- */
+var NGUON='Trực tiếp';
+(function(){
+ var q=new URLSearchParams(location.search),nv={trang_chu:'Trang chủ',goi_y:'Bộ câu hỏi gợi ý',mau_nha:'Mẫu nhà',kien_thuc:'Kiến thức',cong_trinh:'Công trình thực tế'};
+ if(nv[q.get('nguon')])NGUON=nv[q.get('nguon')];
+ var pre={},mau=(q.get('mau')||'').replace(/[^a-z0-9-]/g,'');
+ try{pre=JSON.parse(sessionStorage.getItem('dg_prefill')||'{}')||{}}catch(e){}
+ if(mau){var m=/^(pho|cap4|vuon|villa|tanco|khach|bep|ngu)(\d?)/.exec(mau);if(m){var map={pho:'Nhà phố',cap4:'Nhà cấp 4',vuon:'Nhà vườn',villa:'Biệt thự',tanco:'Biệt thự'};if(map[m[1]])pre.loai=map[m[1]];if(m[1]==='pho'&&m[2])pre.tang=m[2]}}
+ function setRadio(n,v){var r=F.querySelector('input[name="'+n+'"][value="'+v+'"]');if(r)r.checked=true}
+ if(pre.loai)setRadio('loai_ct',pre.loai);
+ if(pre.tang&&/^\d{1,2}$/.test(String(pre.tang))&&+pre.tang>=1&&+pre.tang<=HM_MAX){$('tang').value=String(pre.tang);renderFloors()}
+ if(pre.name&&!$('name').value)$('name').value=String(pre.name).slice(0,100);
+ if(pre.phone&&!$('phone').value)$('phone').value=String(pre.phone).slice(0,25);
+ if(pre.name||pre.phone||pre.loai){var n=$('bgPre');if(n)n.hidden=false}
+})();
 $('tang').addEventListener('input',renderFloors);$('tang').addEventListener('change',renderFloors);
 renderFloors();renderGoi();
 })();
