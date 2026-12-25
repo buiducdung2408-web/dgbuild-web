@@ -459,6 +459,9 @@ section.man.light .man-st{padding-block:clamp(56px,6.5vw,100px)}
 .man-st{padding-right:max(var(--pad),90px)}
 @media(max-width:700px){.man-st{padding-right:var(--pad)}}
 .man p.big{font-size:clamp(26px,3vw,56px);text-wrap:balance}.man .w.acc{white-space:nowrap}
+/* v5.14: bỏ chiều cao cũ của khối Quan điểm */
+html.js section.man.light{height:auto!important;min-height:0!important}
+html.js section.man.light .man-st{position:relative!important;height:auto!important;min-height:0!important;display:block!important;top:auto!important}
 </style>
 </head>
 <body>
