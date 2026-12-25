@@ -1,0 +1,32 @@
+/* Luxury layer: bảng màu 60-30-10 (ngà #FAF8F5 / #EFECE6 / #181818, đỏ #8F221D, nhấn đồng #B89768) */
+:root{--ivory:#FAF8F5;--stone:#EFECE6;--ebony:#181818;--bronze:#B89768;--red:#8F221D;--red-dark:#751a16;--lux-ease:cubic-bezier(.2,.7,.2,1)}
+body{background:var(--ivory);color:#222}
+/* nền xen kẽ phủ hết bề ngang */
+.home-collection,.home-planning,.home-quick{position:relative}
+.home-collection,.home-planning{background:var(--stone);box-shadow:0 0 0 100vmax var(--stone);clip-path:inset(0 -100vmax)}
+.home-assurance,.site-footer,footer.footer{background:var(--ebony)}
+/* nhấn đồng mảnh */
+.eyebrow i{background:var(--bronze)!important}
+.pro-heading h2,.pro-hero h1{letter-spacing:-.02em}
+.feat-project,.collection-card,.journal-card,.feature-main,.feature-side,.collection-category-links a{border:1px solid rgba(184,151,104,.28);border-radius:4px;transition:border-color .45s var(--lux-ease),box-shadow .45s var(--lux-ease),transform .45s var(--lux-ease)}
+.feat-project:hover,.collection-card:hover,.journal-card:hover,.feature-main:hover,.feature-side:hover,.collection-category-links a:hover{border-color:var(--bronze);box-shadow:0 14px 34px rgba(24,24,24,.10)}
+.feat-project,.journal-card,.collection-card{background:#fff}
+/* nút */
+.btn-red{background:var(--red);border-color:var(--red);transition:background .35s var(--lux-ease),box-shadow .35s var(--lux-ease)}
+.btn-red:hover,.btn-red:focus-visible{background:var(--red-dark);border-color:var(--red-dark);box-shadow:0 8px 22px rgba(143,34,29,.28)}
+/* ảnh trong khung cố định: phóng nhẹ khi rê chuột */
+.feat-project,.feature-main,.feature-side,.journal-img,.collection-category-links a,.collection-card .design-picture{overflow:hidden}
+.feat-project img,.feature-main img,.feature-side img,.journal-img img,.collection-category-links img,.collection-card .design-picture img{transition:transform .9s var(--lux-ease)!important}
+@media(hover:hover){.feat-project:hover img,.feature-main:hover img,.feature-side:hover img,.journal-card:hover .journal-img img,.collection-category-links a:hover img,.collection-card:hover .design-picture img{transform:scale(1.04)!important}}
+/* header kính mờ khi cuộn */
+.header{transition:background .4s ease,box-shadow .4s ease,backdrop-filter .4s ease}
+.header.is-scrolled{background:rgba(250,248,245,.78)!important;-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 1px 0 rgba(184,151,104,.35)}
+/* gạch chân đồng chạy mượt */
+.text-link,.service-link-row a,.footer a{background-image:linear-gradient(var(--bronze),var(--bronze));background-repeat:no-repeat;background-position:0 100%;background-size:0 1px;transition:background-size .5s var(--lux-ease),color .3s}
+.text-link:hover,.service-link-row a:hover,.footer a:hover{background-size:100% 1px}
+/* hiện dần khi cuộn (chỉ bật khi có JS) */
+.lux-js .lux-rev{opacity:0;transform:translateY(22px);transition:opacity .9s var(--lux-ease),transform .9s var(--lux-ease)}
+.lux-js .lux-rev.lux-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.lux-js .lux-rev{opacity:1;transform:none;transition:none}.feat-project img,.feature-main img,.feature-side img,.journal-img img,.collection-category-links img,.collection-card .design-picture img{transition:none!important}.feat-project:hover img,.feature-main:hover img,.feature-side:hover img,.journal-card:hover .journal-img img,.collection-category-links a:hover img{transform:none!important}}
+/* ảnh cam kết */
+.assurance-img img{filter:saturate(1.02) contrast(1.02)}
