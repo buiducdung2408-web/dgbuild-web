@@ -250,6 +250,10 @@ html:not(.js) .man .w{opacity:1}
 .hz-bar{background:rgba(255,255,255,.25);height:2px}.hz-bar i{height:2px;background:var(--red2)}
 .pn-ph{margin:0 16px 34px 0}
 .pn-meta{padding-top:6px}
+
+/* v5.2: nền video công trường tua nhanh */
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.02) contrast(1.1) saturate(1.12)}
+@media (prefers-reduced-motion:reduce){.hero-vid{display:none}}
 </style>
 </head>
 <body>
@@ -262,7 +266,7 @@ html:not(.js) .man .w{opacity:1}
 
 <main id="top">
 <section class="hero" id="hero">
-  <div class="hero-img"><img src="assets/thuc-te/hero-editorial.webp" width="1728" height="972" alt="Mặt tiền biệt thự hiện đại do DG BUILD thi công tại KĐT HUD Nha Trang, nhìn từ dưới lên dưới bầu trời xanh" fetchpriority="high"></div>
+  <div class="hero-img"><img src="assets/thuc-te/hero-editorial.webp" width="1728" height="972" alt="Mặt tiền biệt thự hiện đại do DG BUILD thi công tại KĐT HUD Nha Trang, nhìn từ dưới lên dưới bầu trời xanh" fetchpriority="high"><video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-cong-truong.jpg" aria-hidden="true"><source src="assets/video/hero-cong-truong.mp4" type="video/mp4"></video></div>
   <div class="hero-copy">
     <p class="eyebrow" style="color:rgba(237,231,220,.8);margin-bottom:20px">DG BUILD · Nha Trang · Building your future</p>
     <h1 class="dsp"><span class="ln"><span>Kiến trúc</span></span><span class="ln"><span>tĩnh tại,</span></span><span class="ln"><span><em>sống bền vững.</em></span></span></h1>
