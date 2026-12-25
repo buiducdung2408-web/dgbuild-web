@@ -115,3 +115,9 @@
 
 /* font: mọi ô nhập kế thừa Be Vietnam Pro (ô chọn tệp trước đây rơi về Arial) */
 .bg input,.bg select,.bg textarea,.bg button,input[type=file],input[type=file]::file-selector-button{font-family:inherit}
+
+/* v5.40 chữ tiếng Việt: dấu chồng (Ấ, Ệ, Ớ…) cần dòng cao và không nén chữ quá chặt */
+h1,h2,h3,.dsp,.dsp em,.it,.pn h3,.pj-info h3,.ft-big,.man p.big,.man .w.acc,.bg-hero h1,.bg-hero h1 em,.bg-est h2,.bg-done h2,.journal-story h1,.sp-lead h2,.sp-rel-h h2{line-height:1.3!important;letter-spacing:-.01em!important}
+.dsp,.ft-big,.bg-hero h1,.journal-story h1{line-height:1.32!important}
+.dsp em,.bg-hero h1 em{font-size:1em!important}
+.bg-big strong,.num,.st b,.pj-cnt b,.pj-n,.pn-top .num{letter-spacing:-.02em!important}
