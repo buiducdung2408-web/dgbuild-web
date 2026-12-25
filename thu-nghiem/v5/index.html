@@ -344,6 +344,49 @@ section.man.light .man-sub{color:rgba(255,255,255,.82)}
 section.man.light .man-p>div{border-top-color:rgba(255,255,255,.35)}
 section.man.light .man-p b{color:#fff;opacity:.85}
 section.man.light .man-p p{color:rgba(255,255,255,.8)}
+
+/* ===== v5.9: hiệu ứng ===== */
+.sprog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red2,#C23A33);transform:scaleX(0);transform-origin:0 50%;z-index:80;pointer-events:none}
+.mq{background:#0B0B0B;border-block:1px solid rgba(255,255,255,.14);overflow:hidden;padding:20px 0;white-space:nowrap}
+.mq-t{display:inline-flex;gap:0;animation:mq 46s linear infinite;will-change:transform}
+.mq span{font:600 clamp(18px,2.2vw,30px)/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.88);padding:0 clamp(22px,3vw,48px);position:relative}
+.mq span::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;background:var(--red2,#C23A33);transform:translateY(-50%) rotate(45deg)}
+.mq:hover .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ảnh công trình: mở màn + zoom chậm */
+.js .pj-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--soft)}
+.js .pj-c.in .pj-img{clip-path:inset(0)}
+.js .pj-img img{transform:scale(1.14);transition:transform 2.2s var(--soft)}
+.js .pj-c.in .pj-img img{transform:scale(1)}
+.pj-c.in:hover .pj-img img{transform:scale(1.045);transition-duration:1.4s}
+.pj-img .fr{transition:inset .6s var(--soft),border-color .6s}
+.pj-c:hover .pj-img .fr{inset:8px;border-color:rgba(255,255,255,.4)}
+.js .pj-info>*{opacity:0;transform:translateY(22px);transition:opacity .8s var(--soft),transform .8s var(--soft)}
+.js .pj-c.in .pj-info>*{opacity:1;transform:none}
+.js .pj-c.in .pj-info>*:nth-child(2){transition-delay:.12s}
+.js .pj-c.in .pj-info>*:nth-child(3){transition-delay:.22s}
+.js .pj-c.in .pj-info>*:nth-child(4){transition-delay:.32s}
+.js .pj-c.in .pj-info>*:nth-child(5){transition-delay:.42s}
+.js .pj-c.in .pj-info>*:nth-child(6){transition-delay:.52s}
+.pj-go{position:relative;overflow:hidden}
+.pj-go::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red2,#C23A33);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--soft)}
+.pj-go:hover::after{transform:scaleX(1)}
+/* nút: quét sáng */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--soft);z-index:-1}
+.btn:hover::before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px)}
+/* thẻ dịch vụ: vạch đỏ chạy */
+.sc::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--soft)}
+.sc:hover::before{transform:scaleX(1)}
+.sc:hover{transform:translateY(-4px)}
+/* tiêu đề: gạch chân chạy ở menu */
+.hd nav a{position:relative}
+.hd nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--soft)}
+.hd nav a:hover::after{transform:scaleX(1)}
+/* hero: nội dung trôi lên khi cuộn */
+.hero-copy{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none}.js .pj-img{clip-path:none}.js .pj-img img{transform:none}.js .pj-info>*{opacity:1;transform:none}.sprog{display:none}}
 </style>
 </head>
 <body>
@@ -398,6 +441,8 @@ section.man.light .man-p p{color:rgba(255,255,255,.8)}
   </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Thiết kế nhà ở</span><span>Thi công phần thô</span><span>Xây nhà trọn gói</span><span>Sửa chữa, cải tạo</span><span>Thiết kế thi công nội thất</span><span>Tư vấn, giám sát</span><span>Lập dự toán</span><span>Thiết kế nhà ở</span><span>Thi công phần thô</span><span>Xây nhà trọn gói</span><span>Sửa chữa, cải tạo</span><span>Thiết kế thi công nội thất</span><span>Tư vấn, giám sát</span><span>Lập dự toán</span></div></div>
+<div class="sprog" id="sprog" aria-hidden="true"></div>
 <section class="sv" id="dich-vu">
   <div class="sv-h rv"><div><p class="eyebrow" style="margin-bottom:16px">Dịch vụ</p><h2 class="dsp">Trọn vẹn từ bản vẽ <em>đến ngày nhận nhà</em></h2></div></div>
   <div class="scg rv"><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 22 24 8l18 14v18H6z"/><path d="M19 40V28h10v12"/></svg><small>01</small><h3>Thiết kế nhà ở</h3><p>Thiết kế theo nhu cầu của gia chủ và điều kiện khu đất.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 12h36v8H6zM6 20h18v8H6zM24 20h18v8H24zM6 28h36v8H6z"/></svg><small>02</small><h3>Thi công phần thô</h3><p>Móng, khung kết cấu, xây tô theo bản vẽ đã duyệt.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 16 24 8l16 8v18L24 42 8 34z"/><path d="M8 16l16 8 16-8M24 24v18"/></svg><small>03</small><h3>Xây nhà trọn gói</h3><p>Thiết kế, thi công và hoàn thiện trong một đầu mối.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M30 10a8 8 0 0 0-9 10L8 33l7 7 13-13a8 8 0 0 0 10-9l-5 5-5-1-1-5z"/></svg><small>04</small><h3>Sửa chữa, cải tạo nhà</h3><p>Cải tạo nhà đang ở hoặc công trình có sẵn.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 22v-4a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v4"/><path d="M6 22h4v10h28V22h4v14H6zM12 36v6M36 36v6"/></svg><small>05</small><h3>Thiết kế, thi công nội thất</h3><p>Nội thất đồng bộ với kiến trúc và công năng sử dụng.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 6l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V11z"/><path d="M17 23l5 5 9-10"/></svg><small>06</small><h3>Tư vấn, giám sát xây dựng</h3><p>Giám sát thi công và nghiệm thu theo hồ sơ.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6h24v36H12z"/><path d="M17 12h14v8H17zM17 27h4M27 27h4M17 34h4M27 34h4"/></svg><small>07</small><h3>Lập dự toán xây dựng</h3><p>Dự toán sơ bộ miễn phí, nêu rõ phạm vi và hạng mục.</p><span class="go">Nhận tư vấn →</span></a><a class="sc sc-cta" href="#lien-he"><h3>Bạn cần tư vấn?</h3><p>Nhận dự toán sơ bộ miễn phí cho ngôi nhà của bạn.</p><span class="go">Liên hệ ngay →</span></a></div>
@@ -485,6 +530,18 @@ d.addEventListener('click',function(e){if(!fab.contains(e.target))tg(false)});
 /* hiện dần */
 var r=[].slice.call(d.querySelectorAll('.rv'));
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){o.observe(e)})}else r.forEach(function(e){e.classList.add('in')});
+})();
+
+(function(){var d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var bar=d.getElementById('sprog'),hc=d.querySelector('.hero-copy'),hv=d.querySelector('.hero-vid'),hero=d.querySelector('.hero'),tk=false;
+function f(){tk=false;var y=scrollY,H=d.documentElement.scrollHeight-innerHeight;
+ if(bar)bar.style.transform='scaleX('+(H>0?Math.min(1,y/H):0)+')';
+ if(!rm&&hero&&y<innerHeight*1.2){var p=Math.min(1,y/innerHeight);
+  if(hc&&innerWidth>700){hc.style.transform='translateY('+(p*70)+'px)';hc.style.opacity=String(1-p*.85)}
+  if(hv)hv.style.transform='scale('+(1+p*.08)+')'}}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f();
+var cs=[].slice.call(d.querySelectorAll('.pj-c'));
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18});cs.forEach(function(c){io.observe(c)})}else cs.forEach(function(c){c.classList.add('in')});
 })();
 </script>
 </body>
