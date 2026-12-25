@@ -462,6 +462,45 @@ section.man.light .man-st{padding-block:clamp(56px,6.5vw,100px)}
 /* v5.14: bỏ chiều cao cũ của khối Quan điểm */
 html.js section.man.light{height:auto!important;min-height:0!important}
 html.js section.man.light .man-st{position:relative!important;height:auto!important;min-height:0!important;display:block!important;top:auto!important}
+
+/* ===== v5.15: mục Concept đồng bộ với toàn trang ===== */
+.cp2{background:#0B0B0B;color:#fff;padding:clamp(72px,9vw,140px) var(--pad);border-top:4px solid var(--red)}
+.cp2-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:end}
+.cp2 .eyebrow{color:var(--red2,#C23A33);font-weight:600}
+.cp2 h2{font-size:clamp(36px,6.2vw,104px);margin-top:14px}
+.cp2-note{margin:0 0 clamp(20px,2.4vw,30px);font-size:14.5px;line-height:1.65;color:#B9B3A8;border-left:3px solid var(--red);padding-left:16px;max-width:52ch}
+.cp2-f{display:flex;flex-wrap:wrap;gap:8px}
+.cc{appearance:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.32);padding:11px 18px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .35s var(--soft),border-color .35s,color .35s}
+.cc:hover{border-color:#fff}
+.cc.on{background:var(--red);border-color:var(--red)}
+.cp2-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,40px);margin-top:clamp(40px,5vw,72px)}
+.cf{margin:0;transition:opacity .45s var(--soft),transform .45s var(--soft)}
+.cf.hide{display:none}
+.cf-i{position:relative;aspect-ratio:4/3;overflow:hidden;background:#161616;border:1px solid rgba(255,255,255,.14);padding:12px}
+.cf-i img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--soft)}
+.cf:hover .cf-i img{transform:scale(1.05)}
+.cf-i .fr{position:absolute;inset:6px;border:1px solid rgba(255,255,255,.18);pointer-events:none;z-index:2;transition:inset .5s var(--soft),border-color .5s}
+.cf-i .fr::before,.cf-i .fr::after{content:"";position:absolute;width:26px;height:26px;border:3px solid var(--red)}
+.cf-i .fr::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.cf-i .fr::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.cf:hover .fr{inset:2px;border-color:rgba(255,255,255,.4)}
+.cf figcaption{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding-top:16px;align-items:baseline}
+.cf figcaption b{grid-row:span 2;font:600 13px/1 var(--sans);letter-spacing:.14em;color:var(--red2,#C23A33)}
+.cf-n{font:600 clamp(17px,1.5vw,22px)/1.25 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
+.cf figcaption small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A948A}
+.js .cf{opacity:0;transform:translateY(26px)}
+.js .cf.in{opacity:1;transform:none}
+.cp2-k{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,90px);margin-top:clamp(64px,8vw,120px);padding-top:clamp(36px,4vw,56px);border-top:1px solid rgba(255,255,255,.2)}
+.cp2-kh h3{font-size:clamp(30px,3.8vw,60px);margin-top:12px}
+.cp2-kl a{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.2);font:500 clamp(16px,1.6vw,23px)/1.3 var(--sans);letter-spacing:-.01em;color:#fff;text-decoration:none;transition:padding .45s var(--soft),background .45s var(--soft)}
+.cp2-kl a:first-child{border-top:1px solid rgba(255,255,255,.2)}
+.cp2-kl a b{font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--red2,#C23A33)}
+.cp2-kl a i{font-style:normal;color:var(--red2,#C23A33);transition:transform .45s var(--soft)}
+.cp2-kl a:hover{padding-left:14px;background:linear-gradient(90deg,rgba(143,34,29,.35),transparent)}
+.cp2-kl a:hover i{transform:translateX(6px)}
+@media(max-width:1000px){.cp2-g{grid-template-columns:repeat(2,minmax(0,1fr))}.cp2-h,.cp2-k{grid-template-columns:1fr}}
+@media(max-width:600px){.cp2-g{grid-template-columns:1fr}.cp2-kl a{grid-template-columns:36px 1fr auto}}
+@media(prefers-reduced-motion:reduce){.js .cf{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -535,26 +574,26 @@ html.js section.man.light .man-st{position:relative!important;height:auto!import
   <div class="stg rv"><article class="st"><b>01</b><h3>Tư vấn &amp; khảo sát</h3><p>Tiếp nhận nhu cầu, hiện trạng và ngân sách dự kiến.</p></article><article class="st"><b>02</b><h3>Thiết kế &amp; dự toán</h3><p>Thống nhất phương án, vật tư, khối lượng và giá.</p></article><article class="st"><b>03</b><h3>Hợp đồng &amp; thi công</h3><p>Chốt phạm vi, tiến độ, tổ chức thực hiện và nghiệm thu từng giai đoạn.</p></article><article class="st"><b>04</b><h3>Bàn giao &amp; bảo hành</h3><p>Kiểm tra, bàn giao theo hồ sơ và đồng hành sau bàn giao.</p></article></div>
   <div class="tmw rv"><p class="eyebrow">Đội ngũ</p><div class="tmg"><div class="tm"><span>Giám đốc</span><b>Bùi Đức Dũng</b></div><div class="tm"><span>Kỹ thuật</span><b>&nbsp;</b></div><div class="tm"><span>Vật tư</span><b>&nbsp;</b></div><div class="tm"><span>Kế toán</span><b>&nbsp;</b></div></div></div>
 </section>
-<section class="light cp" id="concept">
-  <p class="eyebrow" style="color:#5a564e">Concept Library</p>
-  <h2 class="dsp rv">Ý tưởng cho<br><em>ngôi nhà của bạn.</em></h2>
-  <p class="note">Các hình trong mục này là phối cảnh 3D minh họa, dùng để tham khảo phong cách và công năng, không phải ảnh công trình DG BUILD đã thi công.</p>
-  <div class="rail" tabindex="0" role="region" aria-label="Danh sách mẫu nhà, cuộn ngang">
-    <figure><div class="ph"><img src="assets/hero.webp" alt="Phối cảnh biệt thự nhiệt đới" loading="lazy"></div><figcaption><span>Biệt thự nhiệt đới</span><small>Biệt thự</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/villa-da-go.webp" alt="Phối cảnh biệt thự kính, đá và gỗ" loading="lazy"></div><figcaption><span>Biệt thự kính, đá và gỗ</span><small>Biệt thự</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/pho3.webp" alt="Phối cảnh nhà phố 3 tầng" loading="lazy"></div><figcaption><span>Nhà phố 3 tầng</span><small>Nhà phố</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/pho2.webp" alt="Phối cảnh nhà phố 2 tầng hiện đại" loading="lazy"></div><figcaption><span>Nhà phố 2 tầng hiện đại</span><small>Nhà phố</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/pho3-santhuong.webp" alt="Phối cảnh nhà phố có sân thượng xanh" loading="lazy"></div><figcaption><span>Nhà phố sân thượng xanh</span><small>Nhà phố</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/pho2-cong-go.webp" alt="Phối cảnh nhà phố 2 tầng cổng lam" loading="lazy"></div><figcaption><span>Nhà phố cổng lam</span><small>Nhà phố</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/cap4.webp" alt="Phối cảnh nhà cấp 4 mái Nhật" loading="lazy"></div><figcaption><span>Nhà cấp 4 mái Nhật</span><small>Nhà cấp 4</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/vuon.webp" alt="Phối cảnh nhà vườn mái dốc" loading="lazy"></div><figcaption><span>Nhà vườn mái dốc</span><small>Nhà vườn</small></figcaption></figure>
-    <figure><div class="ph"><img src="assets/vuon-chieu.webp" alt="Phối cảnh nhà vườn ánh đèn chiều" loading="lazy"></div><figcaption><span>Nhà vườn ánh đèn chiều</span><small>Nhà vườn</small></figcaption></figure>
+<section class="cp2" id="concept" aria-label="Ý tưởng cho ngôi nhà của bạn">
+  <div class="cp2-h">
+    <div><p class="eyebrow">Concept Library · 9 phối cảnh</p><h2 class="dsp rv">Ý tưởng cho<br><em>ngôi nhà của bạn.</em></h2></div>
+    <div class="cp2-s rv"><p class="cp2-note">Các hình trong mục này là phối cảnh 3D minh họa, dùng để tham khảo phong cách và công năng, không phải ảnh công trình DG BUILD đã thi công.</p>
+      <div class="cp2-f" role="group" aria-label="Lọc theo loại nhà"><button type="button" class="cc on" data-f="Tất cả" aria-pressed="true">Tất cả</button><button type="button" class="cc" data-f="Biệt thự" aria-pressed="false">Biệt thự</button><button type="button" class="cc" data-f="Nhà phố" aria-pressed="false">Nhà phố</button><button type="button" class="cc" data-f="Nhà cấp 4" aria-pressed="false">Nhà cấp 4</button><button type="button" class="cc" data-f="Nhà vườn" aria-pressed="false">Nhà vườn</button></div></div>
   </div>
-  <div class="cn rv">
-    <a href="#"><span>Nhà mái bằng một tầng: khi nào nên lựa chọn?</span><span>→</span></a>
-    <a href="#"><span>Mái Nhật và mái Thái: so sánh trước khi chọn</span><span>→</span></a>
-    <a href="#"><span>Chọn móng nhà: cần dữ liệu nền đất nào?</span><span>→</span></a>
-    <a href="#"><span>Nghiệm thu bàn giao nhà: chuẩn bị checklist gì?</span><span>→</span></a>
+  <div class="cp2-g" id="cg">
+<figure class="cf" data-c="Biệt thự"><div class="cf-i"><i class="fr"></i><img src="assets/hero.webp" alt="Phối cảnh biệt thự nhiệt đới" loading="lazy"></div><figcaption><b>01</b><span class="cf-n">Biệt thự nhiệt đới</span><small>Biệt thự · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Biệt thự"><div class="cf-i"><i class="fr"></i><img src="assets/villa-da-go.webp" alt="Phối cảnh biệt thự kính, đá và gỗ" loading="lazy"></div><figcaption><b>02</b><span class="cf-n">Biệt thự kính, đá và gỗ</span><small>Biệt thự · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Nhà phố"><div class="cf-i"><i class="fr"></i><img src="assets/pho3.webp" alt="Phối cảnh nhà phố 3 tầng" loading="lazy"></div><figcaption><b>03</b><span class="cf-n">Nhà phố 3 tầng</span><small>Nhà phố · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Nhà phố"><div class="cf-i"><i class="fr"></i><img src="assets/pho2.webp" alt="Phối cảnh nhà phố 2 tầng hiện đại" loading="lazy"></div><figcaption><b>04</b><span class="cf-n">Nhà phố 2 tầng hiện đại</span><small>Nhà phố · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Nhà phố"><div class="cf-i"><i class="fr"></i><img src="assets/pho3-santhuong.webp" alt="Phối cảnh nhà phố có sân thượng xanh" loading="lazy"></div><figcaption><b>05</b><span class="cf-n">Nhà phố sân thượng xanh</span><small>Nhà phố · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Nhà phố"><div class="cf-i"><i class="fr"></i><img src="assets/pho2-cong-go.webp" alt="Phối cảnh nhà phố 2 tầng cổng lam" loading="lazy"></div><figcaption><b>06</b><span class="cf-n">Nhà phố cổng lam</span><small>Nhà phố · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Nhà cấp 4"><div class="cf-i"><i class="fr"></i><img src="assets/cap4.webp" alt="Phối cảnh nhà cấp 4 mái Nhật" loading="lazy"></div><figcaption><b>07</b><span class="cf-n">Nhà cấp 4 mái Nhật</span><small>Nhà cấp 4 · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Nhà vườn"><div class="cf-i"><i class="fr"></i><img src="assets/vuon.webp" alt="Phối cảnh nhà vườn mái dốc" loading="lazy"></div><figcaption><b>08</b><span class="cf-n">Nhà vườn mái dốc</span><small>Nhà vườn · Phối cảnh 3D</small></figcaption></figure>
+<figure class="cf" data-c="Nhà vườn"><div class="cf-i"><i class="fr"></i><img src="assets/vuon-chieu.webp" alt="Phối cảnh nhà vườn ánh đèn chiều" loading="lazy"></div><figcaption><b>09</b><span class="cf-n">Nhà vườn ánh đèn chiều</span><small>Nhà vườn · Phối cảnh 3D</small></figcaption></figure>
+  </div>
+  <div class="cp2-k">
+    <div class="cp2-kh"><p class="eyebrow">Cẩm nang</p><h3 class="dsp">Hiểu trước, <em>xây đúng.</em></h3></div>
+    <div class="cp2-kl"><a href="../../kien-thuc/nha-mai-bang.html"><b>01</b><span>Nhà mái bằng một tầng: khi nào nên lựa chọn?</span><i aria-hidden="true">→</i></a><a href="../../kien-thuc/mai-nhat-mai-thai.html"><b>02</b><span>Mái Nhật và mái Thái: so sánh trước khi chọn</span><i aria-hidden="true">→</i></a><a href="../../kien-thuc/mong-nha.html"><b>03</b><span>Chọn móng nhà: cần dữ liệu nền đất nào?</span><i aria-hidden="true">→</i></a><a href="../../kien-thuc/ban-giao.html"><b>04</b><span>Nghiệm thu bàn giao nhà: chuẩn bị checklist gì?</span><i aria-hidden="true">→</i></a></div>
   </div>
 </section>
 </main>
@@ -636,6 +675,12 @@ if(innerWidth>700)addEventListener('scroll',function(){var r=m.getBoundingClient
 })();
 
 (function(){[].forEach.call(document.querySelectorAll('.man-tags li'),function(l,i){l.style.setProperty('--k',i)})})();
+
+(function(){var g=document.getElementById('cg');if(!g)return;var cs=[].slice.call(g.querySelectorAll('.cf')),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function seen(){cs.forEach(function(c){if(!c.classList.contains('hide'))c.classList.add('in')})}
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var c=e.target,i=cs.indexOf(c)%3;setTimeout(function(){c.classList.add('in')},i*110);io.unobserve(c)}})},{threshold:.15});cs.forEach(function(c){io.observe(c)})}else seen();
+[].forEach.call(document.querySelectorAll('.cc'),function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');[].forEach.call(document.querySelectorAll('.cc'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});cs.forEach(function(c){var show=f==='Tất cả'||c.getAttribute('data-c')===f;c.classList.toggle('hide',!show);if(show)requestAnimationFrame(function(){c.classList.add('in')})})})});
+})();
 </script>
 </body>
 </html>
