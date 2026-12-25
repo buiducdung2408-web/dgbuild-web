@@ -1,0 +1,56 @@
+/* DG BUILD – trang Công bố báo giá 2027 và vật tư theo gói */
+.gp-main{padding:clamp(96px,12vw,150px) var(--pad) clamp(60px,8vw,110px);max-width:1180px;margin:0 auto;display:block}
+.gp-main .bg-hero{margin-bottom:clamp(26px,3.4vw,46px)}
+.gp-jump{display:flex;flex-wrap:wrap;gap:8px 10px;margin:6px 0 0!important}
+.gp-jump a{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(237,231,220,.88);border:1px solid var(--line);padding:11px 14px;text-decoration:none;transition:border-color .3s,color .3s}
+.gp-jump a:hover,.gp-jump a:focus-visible{border-color:#d9524b;color:#fff}
+.gp-sec{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:clamp(20px,2.8vw,40px);position:relative;margin-bottom:clamp(18px,2.4vw,30px)}
+.gp-sec::before{content:"";position:absolute;left:-1px;top:-1px;width:44px;height:2px;background:var(--red)}
+.gp-sec h2{font:600 clamp(20px,2.4vw,30px)/1.3 var(--sans);letter-spacing:-.01em;margin:0 0 10px}
+.gp-sec h2 span{display:inline-block;min-width:1.7em;color:#d9524b}
+.gp-sec h3{font:600 12px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:rgba(237,231,220,.78);margin:clamp(22px,3vw,34px) 0 12px}
+.gp-sec p{font-size:15px;line-height:1.7;color:rgba(237,231,220,.84);max-width:76ch;margin:0 0 12px}
+.gp-sec .gp-lead{font-size:clamp(15px,1.4vw,17px);color:rgba(237,231,220,.9)}
+.gp-cards{display:grid;gap:14px}.gp-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.gp-c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gp-card{border:1px solid var(--line);padding:clamp(16px,2vw,24px);background:rgba(255,255,255,.03)}
+.gp-card b{display:block;font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:rgba(237,231,220,.82)}
+.gp-card strong{display:block;font:600 clamp(26px,3vw,38px)/1.3 var(--sans);letter-spacing:-.01em;margin:10px 0 6px;color:#f4f1ec}
+.gp-card strong small{font-size:.42em;font-weight:400;color:rgba(237,231,220,.7);letter-spacing:0}
+.gp-card p{margin:0;font-size:14px;color:rgba(237,231,220,.72)}
+.gp-note{border-left:2px solid #d9524b;background:rgba(255,255,255,.04);padding:14px 18px;margin:clamp(16px,2vw,24px) 0;font-size:14.5px;line-height:1.7;color:rgba(237,231,220,.88);max-width:90ch}
+.gp-note b{color:#f4f1ec}
+.gp-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 6px;border:1px solid var(--line)}
+.gp-sc:focus-visible{outline:2px solid #d9524b;outline-offset:2px}
+.gp-t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;min-width:560px}
+.gp-t th,.gp-t td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.gp-t thead th{font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(237,231,220,.82);background:rgba(255,255,255,.05);white-space:nowrap}
+.gp-t tbody th{font-weight:600;color:#f4f1ec;width:26%}
+.gp-t td{color:rgba(237,231,220,.86)}
+.gp-t tbody tr:last-child th,.gp-t tbody tr:last-child td{border-bottom:0}
+.gp-m{min-width:760px}.gp-m thead th{width:24%}.gp-m thead th:first-child{width:28%}
+.gp-pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.gp-pick button{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(237,231,220,.88);background:transparent;border:1px solid var(--line);padding:12px 16px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.gp-pick button[aria-pressed=true]{background:#8F221D;border-color:#8F221D;color:#fff}
+.gp-pick button:hover{border-color:#d9524b}
+#gpMat[data-show=cb] [data-p=tt],#gpMat[data-show=cb] [data-p=vl],#gpMat[data-show=tt] [data-p=cb],#gpMat[data-show=tt] [data-p=vl],#gpMat[data-show=vl] [data-p=cb],#gpMat[data-show=vl] [data-p=tt]{display:none}
+#gpMat[data-show=cb] .gp-m,#gpMat[data-show=tt] .gp-m,#gpMat[data-show=vl] .gp-m{min-width:0}
+.gp-cta{text-align:left}.gp-cta p a{margin-right:14px}
+.gp-btn{display:inline-block;background:#8F221D;color:#fff;padding:15px 24px;font:600 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .3s}
+.gp-btn:hover{background:#721915}
+.gp-lnk{color:rgba(237,231,220,.9);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.gp-c2,.gp-c3{grid-template-columns:1fr}.gp-t{font-size:13.5px}.gp-t th,.gp-t td{padding:10px 11px}.gp-sec h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.gp-jump a,.gp-pick button,.gp-btn{transition:none}}
+
+@media(max-width:760px){
+.gp-pick{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+.gp-pick::-webkit-scrollbar{display:none}
+.gp-pick button{flex:0 0 auto;white-space:nowrap;padding:12px 14px}
+.gp-sc:has(.gp-m){overflow:visible;border:0}
+.gp-m,.gp-m tbody,.gp-m tr,.gp-m th,.gp-m td{display:block;min-width:0;width:auto}
+.gp-m thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gp-m tr{border:1px solid var(--line);margin-bottom:10px;background:rgba(255,255,255,.03)}
+.gp-m tbody th{width:auto;padding:11px 14px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--line)}
+.gp-m td{border-bottom:1px solid var(--line);padding:9px 14px}
+.gp-m td:last-child{border-bottom:0}
+.gp-m td::before{content:attr(data-l);display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#d9524b;margin-bottom:2px}
+}

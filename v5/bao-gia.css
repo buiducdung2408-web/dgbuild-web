@@ -119,3 +119,5 @@
 /* v5.42 chữ tiếng Việt: giữ kiểu chữ cũ, chỉ nới dòng đủ cao (dấu nặng dưới Ọ, Ạ không chạm dấu mũ dòng dưới) để dấu chồng (Ấ, Ệ, Ớ…) không đè nhau */
 h1,h2,h3,.dsp,.dsp em,.it,.pn h3,.pj-info h3,.ft-big,.man p.big,.man .w.acc,.bg-hero h1,.bg-hero h1 em,.bg-est h2,.bg-done h2,.journal-story h1,.sp-lead h2,.sp-rel-h h2{line-height:1.34!important}
 .pn h3,.pj-info h3{line-height:1.3!important}
+
+.gp-lnk{color:rgba(237,231,220,.92);text-decoration:underline;text-underline-offset:4px}.gp-lnk:hover{color:#fff}
