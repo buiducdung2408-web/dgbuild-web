@@ -3,7 +3,7 @@
 var d=document,F=d.getElementById('bgForm');if(!F)return;
 var LEADS=window.DG_LEADS_URL||'',HM_MAX=12;
 var GOI_OUT=[['Phần thô','Phần thô ngoài dự án','4.700.000 đ/m²'],['Trọn gói cơ bản','Trọn gói cơ bản','6.800.000 đ/m²'],['Trọn gói thông thường','Trọn gói thông thường','7.300.000 đ/m²'],['Trọn gói vật liệu tốt','Trọn gói vật liệu tốt','7.800.000 đ/m²']];
-var GOI_IN=[['Phần thô','Phần thô trong dự án','4.800.000 đ/m²']];
+var GOI_IN=[['Phần thô','Phần thô trong dự án','4.800.000 đ/m²'],['Trọn gói cơ bản','Trọn gói cơ bản','6.800.000 đ/m²'],['Trọn gói thông thường','Trọn gói thông thường','7.300.000 đ/m²'],['Trọn gói vật liệu tốt','Trọn gói vật liệu tốt','7.800.000 đ/m²']];
 function $(id){return d.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -13,7 +13,7 @@ function radio(n){var r=F.querySelector('input[name="'+n+'"]:checked');return r?
 function renderGoi(){
  var box=$('bgGoi'),inP=radio('vi_tri')==='Trong dự án (khu đô thị)',list=inP?GOI_IN:GOI_OUT,cur=radio('goi'),h='';
  list.forEach(function(g,i){h+='<label><input type="radio" name="goi" value="'+esc(g[0])+'"'+((cur===g[0]||(inP&&i===0))?' checked':'')+'><span><strong>'+esc(g[1])+'</strong><em>'+esc(g[2])+'</em></span></label>'});
- box.innerHTML=h;$('bgGoiNote').textContent=inP?'Công trình trong dự án: DG BUILD kiểm tra hồ sơ được phê duyệt; trọn gói báo giá riêng.':'Đơn giá theo m² sàn, chưa gồm VAT. Chỉ áp dụng trọn gói cho nhà phố ngoài dự án đủ điều kiện hồ sơ.';
+ box.innerHTML=h;$('bgGoiNote').textContent=inP?'Công trình trong dự án: chỉ phần thô có đơn giá riêng (4.800.000 đ/m²); các gói hoàn thiện giữ nguyên. DG BUILD đối chiếu hồ sơ được phê duyệt khi khảo sát. Đơn giá chưa gồm VAT.':'Đơn giá theo m² sàn, chưa gồm VAT. Chỉ áp dụng trọn gói cho nhà phố ngoài dự án đủ điều kiện hồ sơ.';
 }
 F.addEventListener('change',function(e){var n=e.target&&e.target.name;if(n==='vi_tri')renderGoi();if(n==='mai'){var m=radio('mai');$('bgVl').hidden=!(m==='Mái Nhật'||m==='Mái Thái')}});
 /* ---- sàn lầu ---- */
