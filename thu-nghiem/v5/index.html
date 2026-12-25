@@ -446,6 +446,19 @@ section.man.light .man-st{padding-block:clamp(56px,6.5vw,100px)}
 .ft-b{margin-top:28px}
 @media(max-width:900px){.cta-band .cb-in{grid-template-columns:1fr}.cb-info li{grid-template-columns:96px 1fr}}
 .cta-band h2{text-wrap:balance}
+
+/* ===== v5.13: sửa lỗi hiển thị khối Quan điểm ở màn hình vừa ===== */
+.man-g{grid-template-columns:minmax(300px,.42fr) minmax(0,1fr)}
+.man-fact>div{grid-template-columns:92px minmax(0,1fr)}
+.man-fact dt{white-space:nowrap}
+.man-fact dd{white-space:normal;overflow-wrap:anywhere}
+.man-tags{gap:8px}
+.man-tags li{padding:10px 13px;font-size:11.5px;letter-spacing:.08em;white-space:nowrap}
+@media(max-width:1100px){.man-g{grid-template-columns:minmax(280px,.5fr) minmax(0,1fr)}}
+@media(max-width:900px){.man-g{grid-template-columns:1fr}.man-fact>div{grid-template-columns:96px 1fr}}
+.man-st{padding-right:max(var(--pad),90px)}
+@media(max-width:700px){.man-st{padding-right:var(--pad)}}
+.man p.big{font-size:clamp(26px,3vw,56px);text-wrap:balance}.man .w.acc{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -489,9 +502,9 @@ section.man.light .man-st{padding-block:clamp(56px,6.5vw,100px)}
       <div class="man-l"><p class="eyebrow">Quan điểm của DG BUILD</p><span class="man-bar" aria-hidden="true"></span>
         <dl class="man-fact">
           <div><dt>Khu vực</dt><dd>Nha Trang, Khánh Hòa</dd></div>
-          <div><dt>Giờ làm việc</dt><dd>07:30 – 17:30, Thứ Hai – Thứ Bảy</dd></div>
-          <div><dt>Hotline / Zalo</dt><dd><a href="tel:0988699170">0988 699 170</a></dd></div>
-          <div><dt>Dự toán sơ bộ</dt><dd>Miễn phí</dd></div>
+          <div><dt>Giờ làm</dt><dd>07:30 – 17:30, T2 – T7</dd></div>
+          <div><dt>Hotline</dt><dd><a href="tel:0988699170">0988 699 170</a></dd></div>
+          <div><dt>Dự toán</dt><dd>Sơ bộ, miễn phí</dd></div>
         </dl>
       </div>
       <div class="man-r">
