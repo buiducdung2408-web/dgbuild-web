@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DG BUILD – Bản xem thử v5</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#0D0D0C;--bg2:#161614;--bone:#EDE7DC;--mute:#8E887D;--line:rgba(237,231,220,.16);--red:#8F221D;--ink:#0D0D0C;
+ --sans:'Be Vietnam Pro',system-ui,sans-serif;--serif:'Cormorant Garamond','Times New Roman',serif;
+ --ease:cubic-bezier(.77,0,.18,1);--soft:cubic-bezier(.22,.61,.36,1);--pad:clamp(20px,4.5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--bone);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.light :focus-visible{outline-color:var(--red)}
+.eyebrow{font:400 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.dsp{font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:-.035em;line-height:1.04}
+.dsp em,.it{font-family:var(--serif);font-weight:500;font-style:italic;text-transform:none;letter-spacing:-.02em;font-size:1.14em}
+.ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em}
+.ln>span{display:block;transition:transform 1.1s var(--ease)}
+.js .ln>span{transform:translateY(108%)}
+.js .in .ln>span,.js.ready .hero .ln>span{transform:none}
+.ln:nth-child(2)>span{transition-delay:.09s}.ln:nth-child(3)>span{transition-delay:.18s}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+
+/* HEADER */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);background:linear-gradient(rgba(13,13,12,.55),rgba(13,13,12,0));transition:background .4s,padding .4s}
+.hd.on{background:rgba(13,13,12,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:10px}
+.hd img{height:36px;width:auto}
+.hd nav{display:flex;gap:clamp(18px,3vw,44px)}
+.hd nav a,.hd-cta{font:400 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hd nav a{padding:8px 0;position:relative}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--bone);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--soft)}
+.hd nav a:hover::after{transform:scaleX(1)}
+.hd-cta{border:1px solid rgba(237,231,220,.55);padding:11px 20px;transition:background .3s,color .3s}
+.hd-cta:hover{background:var(--bone);color:var(--ink)}
+@media(max-width:860px){.hd nav{display:none}}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.hero-img{position:absolute;inset:-4% 0 -4% 0;will-change:transform}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.js .hero-img{clip-path:inset(0 44% 0 44%);transform:translateY(calc(var(--p,0)*10vh)) scale(1.25)}
+.js.ready .hero-img{clip-path:inset(0 0 0 0);transform:translateY(calc(var(--p,0)*10vh)) scale(calc(1.02 + var(--p,0)*.07));transition:clip-path 1.7s var(--ease),transform 2.2s var(--ease)}
+.js.ready.scrolling .hero-img{transition:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(13,13,12,.82) 0%,rgba(13,13,12,.25) 46%,rgba(13,13,12,.4) 100%)}
+.hero-copy{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(36px,7vh,80px);transform:translateY(calc(var(--p,0)*-9vh));opacity:calc(1 - var(--p,0)*1.3)}
+.hero h1{font-size:clamp(46px,10.8vw,190px)}
+.hero .sub{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:clamp(20px,3vh,36px);padding-top:20px;border-top:1px solid var(--line)}
+.hero .sub p{max-width:40ch;color:rgba(237,231,220,.82);font-size:clamp(14px,1.2vw,17px)}
+.scroll{display:flex;align-items:center;gap:14px;font:400 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;margin-right:170px}
+.scroll i{width:1px;height:46px;background:var(--bone);transform-origin:top;animation:drip 2.2s var(--soft) infinite}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:700px){.scroll{display:none}}
+
+/* CÔNG TRÌNH – cuộn ngang */
+.hz{position:relative;background:var(--bg)}
+.js .hz{height:var(--hz-h,320vh)}
+.hz-st{position:relative}
+.js .hz-st{position:sticky;top:0;height:100vh;overflow:hidden}
+.hz-tr{display:flex;align-items:center;gap:clamp(48px,7vw,120px);padding:84px clamp(24px,7vw,120px) 56px;height:100%;width:max-content;will-change:transform}
+.pn-intro{width:min(52vw,780px);flex:none}
+.pn-intro h2{font-size:clamp(38px,6vw,104px);margin:18px 0 28px}
+.pn-intro p{color:rgba(237,231,220,.78);max-width:38ch}
+.pn{flex:none;display:flex;flex-direction:column;gap:18px;height:100%;justify-content:center}
+.pn-top{display:flex;align-items:baseline;gap:22px}
+.num{font:600 clamp(64px,10vw,170px)/.85 var(--sans);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(237,231,220,.6)}
+.pn-ph{overflow:hidden;background:var(--bg2);height:clamp(260px,50vh,560px)}
+.pn-ph img{height:100%;width:auto;max-width:none;transition:transform 900ms var(--soft)}
+.pn:hover .pn-ph img{transform:scale(1.04)}
+.pn-meta{display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:start;max-width:100%}
+.pn h3{font:600 clamp(22px,2.4vw,36px)/1.1 var(--sans);letter-spacing:-.025em;text-transform:uppercase}
+.pn .st{font:400 11.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:right}
+.pn .st b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#C0392B;margin-right:8px;vertical-align:1px}
+.pn .d{grid-column:1/-1;color:rgba(237,231,220,.72);font-size:14.5px}
+.pn-end{flex:none;width:min(30vw,380px)}
+.hz-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;height:1px;background:var(--line)}
+.hz-bar i{display:block;height:1px;width:100%;background:var(--bone);transform:scaleX(var(--hp,0));transform-origin:left}
+@media(max-width:860px){
+ .js .hz{height:auto}.js .hz-st{position:static;height:auto;overflow:visible}
+ .hz-tr{flex-direction:column;align-items:stretch;width:auto;height:auto;padding:96px var(--pad) 72px;gap:64px}
+ .pn-intro{width:auto}.pn{height:auto}.pn-ph{height:auto}.pn-ph img{width:100%;height:auto}.pn-end,.hz-bar{display:none}
+ .num{font-size:72px}
+}
+
+/* TUYÊN NGÔN – chữ sáng dần */
+.light{background:var(--bone);color:var(--ink)}
+.man{position:relative}
+.js .man{height:230vh}
+.man-st{padding:clamp(100px,14vw,200px) var(--pad)}
+.js .man-st{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.man .eyebrow{color:#5a564e;margin-bottom:28px}
+.man p.big{font:600 clamp(28px,4.9vw,78px)/1.12 var(--sans);letter-spacing:-.03em;max-width:1500px}
+.man .w{opacity:.16;transition:opacity .25s linear}
+.man .w.on{opacity:1}
+.man .w.acc{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.02em;font-size:1.12em;color:var(--red)}
+html:not(.js) .man .w{opacity:1}
+@media(max-width:860px){.js .man{height:auto}.js .man-st{position:static;height:auto;display:block;padding-block:96px}}
+
+/* DỊCH VỤ */
+.sv{padding:clamp(90px,12vw,170px) var(--pad)}
+.sv-h{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,5vw,72px)}
+.sv-h h2{font-size:clamp(34px,5.4vw,88px)}
+.sv ol{list-style:none;border-top:1px solid var(--line)}
+.sv li{border-bottom:1px solid var(--line)}
+.sv li a{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,26ch);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(22px,3.2vw,44px) 0;transition:opacity .4s,padding .5s var(--soft)}
+.sv ol:hover li a{opacity:.32}.sv ol li a:hover,.sv ol li a:focus-visible{opacity:1;padding-left:clamp(10px,2vw,28px)}
+.sv li small{font:400 12px/1 var(--sans);letter-spacing:.16em;color:var(--mute);align-self:start;padding-top:.8em}
+.sv li h3{font-size:clamp(32px,5.6vw,96px)}
+.sv li .d{max-width:30ch;font-size:14px;color:rgba(237,231,220,.75);text-align:left}
+.sv li .d i{display:block;font-style:normal;margin-top:8px;font-size:12px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin-top:clamp(36px,5vw,64px);font:400 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.bar a{border-bottom:1px solid var(--bone);padding-bottom:8px}
+.pv{position:fixed;left:0;top:0;z-index:40;width:clamp(220px,22vw,340px);pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .35s}
+.pv.show{opacity:1}
+.pv-f{aspect-ratio:4/5;overflow:hidden;background:var(--bg2);position:relative}
+.pv-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.pv-f img.on{opacity:1}
+.pv-c{font-size:11.5px;color:var(--bone);background:rgba(13,13,12,.85);padding:6px 10px;display:none}
+.pv-c.on{display:block}
+@media(max-width:860px),(hover:none){.pv{display:none}.sv li a{grid-template-columns:auto 1fr}.sv li .d{grid-column:2}.sv ol:hover li a{opacity:1}.sv li h3{font-size:clamp(30px,9vw,56px)}.sv-h{display:block}}
+
+/* CONCEPT */
+.cp{padding:clamp(90px,12vw,170px) var(--pad)}
+.cp h2{font-size:clamp(40px,7.2vw,124px);margin-top:14px}
+.cp .note{margin-top:28px;max-width:62ch;font-size:14px;color:#4b473f;border-left:2px solid var(--red);padding-left:16px}
+.rail{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:clamp(36px,5vw,64px) var(--pad) 16px;margin:0 calc(-1*var(--pad));scrollbar-width:thin;scrollbar-color:#6b6760 transparent}
+.rail figure{flex:0 0 clamp(260px,30vw,460px);scroll-snap-align:start}
+.rail .ph{aspect-ratio:4/3;overflow:hidden;background:#d9d2c5}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform 800ms var(--soft)}
+.rail figure:hover img{transform:scale(1.05)}
+.rail figcaption{padding-top:12px;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.rail figcaption small{font:400 11px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#5a564e}
+.cn{margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--ink)}
+.cn a{display:flex;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid rgba(13,13,12,.16);font:500 clamp(17px,1.8vw,26px)/1.3 var(--sans);letter-spacing:-.01em;transition:padding .4s var(--soft)}
+.cn a:hover{padding-left:14px}
+.cn a span:last-child{color:var(--red)}
+
+/* FOOTER */
+.ft{padding:clamp(80px,10vw,140px) var(--pad) 28px;overflow:hidden}
+.ft .eyebrow{margin-bottom:22px}
+.ft-big{font:600 clamp(56px,18.4vw,340px)/.86 var(--sans);letter-spacing:-.06em;text-transform:uppercase;margin-left:-.04em;white-space:nowrap}
+.ft-big span{color:var(--red)}
+.ft-g{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(40px,6vw,88px);padding-top:32px;border-top:1px solid var(--line)}
+.ft h4{font:400 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.ft p,.ft a{display:block;font-size:15px;margin-bottom:6px}
+.ft a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft .tel{font:600 clamp(26px,3.2vw,48px)/1.1 var(--sans);letter-spacing:-.03em;margin-bottom:10px}
+.ft-b{margin-top:48px;padding-right:150px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+@media(max-width:760px){.ft-g{grid-template-columns:1fr}}
+
+/* NÚT LIÊN HỆ DUY NHẤT */
+.fab{position:fixed;right:clamp(14px,2.2vw,30px);bottom:clamp(14px,2.2vw,30px);z-index:60}
+.fab-t{background:var(--bg);color:var(--bone);border:1px solid rgba(237,231,220,.55);height:52px;padding:0 22px;font:400 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .3s,color .3s}
+.fab-t:hover{background:var(--bone);color:var(--ink)}
+.fab-t i{width:7px;height:7px;border-radius:50%;background:#C0392B}
+.fab-m{position:absolute;right:0;bottom:60px;width:260px;background:var(--bone);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(8px);transition:.35s var(--soft)}
+.fab.open .fab-m{opacity:1;visibility:visible;transform:none}
+.fab-m a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-size:14px;border-bottom:1px solid rgba(13,13,12,.14)}
+.fab-m a:last-child{border:0}.fab-m a:hover{background:#e0d9cc}
+.fab-m small{display:block;color:#5a564e;font-size:12px}
+
+.rv{opacity:1}.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--soft),transform .9s var(--soft)}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.js .ln>span{transform:none}.js .rv{opacity:1;transform:none}.js .hero-img{clip-path:none;transform:none}.hero-copy{transform:none;opacity:1}.js .hz{height:auto}.js .hz-st{position:static;height:auto;overflow:visible}.hz-tr{width:max-content}.js .man{height:auto}.js .man-st{position:static;height:auto;display:block}.man .w{opacity:1}}
+
+/* ===== v5: bám gu 3 trang mẫu (nền đen/đỏ đậm, chữ sans đậm in hoa, thẻ viền mảnh, CTA rõ) ===== */
+:root{--bg:#0B0B0B;--bg2:#151515;--bone:#F4F2EE;--red:#8F221D;--red-d:#721915;--red2:#C8372D;--line:rgba(255,255,255,.18)}
+.dsp em,.it{font-family:var(--sans);font-style:normal;font-size:1em;letter-spacing:-.035em;color:var(--red2)}
+.hero h1 em{color:#fff;box-shadow:inset 0 -.13em 0 var(--red)}
+.hd{background:linear-gradient(rgba(11,11,11,.7),rgba(11,11,11,0))}.hd.on{background:rgba(11,11,11,.96)}
+.hd-cta{background:var(--red);border-color:var(--red);font-weight:600}.hd-cta:hover,.hd:not(.on) .hd-cta:hover{background:var(--red-d);border-color:var(--red-d);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-line{border-color:rgba(255,255,255,.7);color:#fff}.btn-line:hover{background:#fff;color:#0B0B0B}
+.btn-white{background:#fff;color:var(--red)}.btn-white:hover{background:#0B0B0B;color:#fff}
+.btn-wline{border-color:#fff;color:#fff}.btn-wline:hover{background:#fff;color:var(--red)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(20px,3vh,32px)}
+.hero h1{font-size:clamp(44px,9.4vw,170px)}
+.eyebrow{color:#B9B3A8}
+/* tuyên ngôn: dải đỏ thương hiệu */
+.light.man{background:var(--red);color:#fff}
+.man .eyebrow{color:rgba(255,255,255,.8)}
+.man .w{opacity:.28}.man .w.acc{font-family:var(--sans);font-style:normal;font-size:1em;letter-spacing:-.03em;color:#fff;box-shadow:inset 0 -.12em 0 #fff}
+/* dịch vụ: thẻ viền mảnh */
+.sv{background:var(--bg)}
+.scg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.sc{background:var(--bg);padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;gap:14px;min-height:300px;position:relative;transition:background .4s var(--soft),transform .4s var(--soft)}
+.sc svg{color:var(--red2);transition:transform .5s var(--soft)}
+.sc small{position:absolute;right:clamp(20px,2vw,30px);top:clamp(20px,2vw,30px);font:400 12px/1 var(--sans);letter-spacing:.16em;color:#8A857B}
+.sc h3{font:600 clamp(18px,1.6vw,24px)/1.2 var(--sans);letter-spacing:-.015em;text-transform:uppercase;margin-top:auto}
+.sc p{font-size:14px;color:#B9B3A8;line-height:1.6}
+.sc .go{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:0;transform:translateX(-8px);transition:.4s var(--soft)}
+.sc:hover,.sc:focus-visible{background:var(--red)}.sc:hover svg{transform:translateY(-4px);color:#fff}.sc:hover p{color:#fff}.sc:hover .go{opacity:1;transform:none}
+@media(max-width:1100px){.scg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.scg{grid-template-columns:1fr}.sc{min-height:220px}.sc .go{opacity:1;transform:none}}
+/* quy trình + đội ngũ */
+.qt{padding:clamp(90px,12vw,170px) var(--pad);background:var(--bg2)}
+.qt .sv-h{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,5vw,72px)}
+.qt .sv-h h2{font-size:clamp(34px,5.4vw,88px)}.qt-i{max-width:42ch;color:#B9B3A8}
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.st{border-top:3px solid var(--red);padding-top:22px}
+.st b{display:block;font:600 clamp(48px,6vw,96px)/.9 var(--sans);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px var(--red2);margin-bottom:22px}
+.st h3{font:600 clamp(18px,1.6vw,24px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:-.015em;margin-bottom:10px}
+.st p{font-size:14.5px;color:#B9B3A8}
+.tmw{margin-top:clamp(56px,7vw,100px)}.tmg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.tm{background:var(--bg2);padding:26px 24px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.tm span{font:400 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red2)}.tm b{font:600 clamp(18px,1.6vw,24px)/1.2 var(--sans);letter-spacing:-.015em}
+@media(max-width:900px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}.tmg{grid-template-columns:repeat(2,minmax(0,1fr))}.qt .sv-h{display:block}.qt-i{margin-top:14px}}
+@media(max-width:520px){.stg{grid-template-columns:1fr}}
+/* concept sáng: đỏ chỉ ở nhấn */
+.light.cp{background:var(--bone)}.cp .dsp em{color:var(--red)}
+.cn a span:last-child{color:var(--red)}
+/* dải đỏ kêu gọi trước chân trang */
+.cta-band{background:var(--red);color:#fff;padding:clamp(64px,8vw,110px) var(--pad)}
+.cb-in{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta-band h2{font-size:clamp(34px,5.4vw,88px)}.cta-band h2 em{color:#fff;box-shadow:inset 0 -.12em 0 #fff}
+.cta-band p{margin-top:16px;color:rgba(255,255,255,.9)}
+.cb-btn{display:flex;gap:14px;flex-wrap:wrap}
+.ft-big span{color:var(--red2)}
+.fab-t i{background:var(--red2)}
+.dsp em,.it{text-transform:inherit}
+.hero h1{font-size:clamp(42px,8.4vw,156px)}
+.sc-cta{background:var(--red)}.sc-cta p{color:#fff}.sc-cta .go{opacity:1;transform:none}.sc-cta:hover{background:var(--red-d)}
+</style>
+</head>
+<body>
+<a class="skip" href="#cong-trinh">Bỏ qua điều hướng</a>
+<header class="hd" id="hd">
+  <a href="#top" aria-label="DG BUILD – trang chủ"><img src="assets/logo-light.png" alt="DG BUILD"></a>
+  <nav aria-label="Điều hướng chính"><a href="#cong-trinh">Công trình</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#concept">Concept</a></nav>
+  <a class="hd-cta" href="#lien-he">Nhận dự toán miễn phí</a>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="hero-img"><img src="assets/thuc-te/hero-editorial.webp" width="1728" height="972" alt="Mặt tiền biệt thự hiện đại do DG BUILD thi công tại KĐT HUD Nha Trang, nhìn từ dưới lên dưới bầu trời xanh" fetchpriority="high"></div>
+  <div class="hero-copy">
+    <p class="eyebrow" style="color:rgba(237,231,220,.8);margin-bottom:20px">DG BUILD · Nha Trang · Building your future</p>
+    <h1 class="dsp"><span class="ln"><span>Kiến trúc</span></span><span class="ln"><span>tĩnh tại,</span></span><span class="ln"><span><em>sống bền vững.</em></span></span></h1>
+    <div class="cta-row"><a class="btn btn-red" href="#lien-he">Nhận dự toán sơ bộ miễn phí</a><a class="btn btn-line" href="tel:0988699170">Gọi 0988 699 170</a></div>
+    <div class="sub"><p>Thiết kế và thi công nhà ở tại Nha Trang, Khánh Hòa — từ bản vẽ đầu tiên đến ngày nhận nhà.</p><span class="scroll"><i></i>Cuộn để khám phá</span></div>
+  </div>
+</section>
+
+<section class="hz" id="cong-trinh" aria-label="Công trình thực tế">
+  <div class="hz-st" id="hzSt">
+    <div class="hz-tr" id="hzTr">
+      <div class="pn-intro rv"><p class="eyebrow">Công trình thực tế</p><h2 class="dsp">Ba ngôi nhà,<br><em>ba câu chuyện.</em></h2><p>Công trình DG BUILD đã và đang thi công tại KĐT HUD Nha Trang. Ảnh trong mục này đều là ảnh thật.</p></div>
+
+      <a class="pn" href="#"><div class="pn-top"><span class="num" aria-hidden="true">01</span></div>
+        <div class="pn-ph"><img src="assets/cong-trinh/ck-the.webp" width="1200" height="743" alt="Nhà lô phố đường Võ Văn Kiệt KĐT HUD Nha Trang do DG BUILD cải tạo trọn gói" loading="lazy"></div>
+        <div class="pn-meta"><h3>Nhà lô phố Võ Văn Kiệt</h3><span class="st"><b></b>Đã bàn giao</span><p class="d">600 m² · 4 tầng · Cải tạo trọn gói · KĐT HUD Nha Trang. Văn phòng kết hợp căn hộ cho thuê.</p></div></a>
+
+      <a class="pn" href="#"><div class="pn-top"><span class="num" aria-hidden="true">02</span></div>
+        <div class="pn-ph"><img src="assets/cong-trinh/bt16-the.webp" width="1200" height="743" alt="Biệt thự hiện đại KĐT HUD Nha Trang do DG BUILD thi công trọn gói" loading="lazy"></div>
+        <div class="pn-meta"><h3>Biệt thự hiện đại</h3><span class="st"><b></b>Đã bàn giao</span><p class="d">330 m² · 3 tầng 1 tum · Trọn gói · KĐT HUD Nha Trang. Kết hợp kinh doanh cà phê và căn hộ.</p></div></a>
+
+      <a class="pn" href="#"><div class="pn-top"><span class="num" aria-hidden="true">03</span></div>
+        <div class="pn-ph"><img src="assets/cong-trinh/hud-thi-cong-1.webp" width="1050" height="1400" alt="Biệt thự tân cổ điển đang thi công tại KĐT HUD Nha Trang" loading="lazy"></div>
+        <div class="pn-meta"><h3>Biệt thự tân cổ điển</h3><span class="st"><b style="background:var(--mute)"></b>Đang thi công</span><p class="d">KĐT HUD Nha Trang.</p></div></a>
+      <div class="pn-end" aria-hidden="true"></div>
+    </div>
+    <div class="hz-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="light man" id="tuyen-ngon" aria-label="Quan điểm">
+  <div class="man-st">
+    <p class="eyebrow">Quan điểm của DG BUILD</p>
+    <p class="big" id="manTxt">Một ngôi nhà bền không bắt đầu từ lớp hoàn thiện, mà từ [[nền móng đúng,]] hạng mục rõ ràng và vật tư minh bạch — để công trình đứng vững cùng nắng gió Nha Trang.</p>
+  </div>
+</section>
+
+<section class="sv" id="dich-vu">
+  <div class="sv-h rv"><div><p class="eyebrow" style="margin-bottom:16px">Dịch vụ</p><h2 class="dsp">Trọn vẹn từ bản vẽ <em>đến ngày nhận nhà</em></h2></div></div>
+  <div class="scg rv"><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 22 24 8l18 14v18H6z"/><path d="M19 40V28h10v12"/></svg><small>01</small><h3>Thiết kế nhà ở</h3><p>Thiết kế theo nhu cầu của gia chủ và điều kiện khu đất.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 12h36v8H6zM6 20h18v8H6zM24 20h18v8H24zM6 28h36v8H6z"/></svg><small>02</small><h3>Thi công phần thô</h3><p>Móng, khung kết cấu, xây tô theo bản vẽ đã duyệt.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 16 24 8l16 8v18L24 42 8 34z"/><path d="M8 16l16 8 16-8M24 24v18"/></svg><small>03</small><h3>Xây nhà trọn gói</h3><p>Thiết kế, thi công và hoàn thiện trong một đầu mối.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M30 10a8 8 0 0 0-9 10L8 33l7 7 13-13a8 8 0 0 0 10-9l-5 5-5-1-1-5z"/></svg><small>04</small><h3>Sửa chữa, cải tạo nhà</h3><p>Cải tạo nhà đang ở hoặc công trình có sẵn.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 22v-4a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v4"/><path d="M6 22h4v10h28V22h4v14H6zM12 36v6M36 36v6"/></svg><small>05</small><h3>Thiết kế, thi công nội thất</h3><p>Nội thất đồng bộ với kiến trúc và công năng sử dụng.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 6l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18V11z"/><path d="M17 23l5 5 9-10"/></svg><small>06</small><h3>Tư vấn, giám sát xây dựng</h3><p>Giám sát thi công và nghiệm thu theo hồ sơ.</p><span class="go">Nhận tư vấn →</span></a><a class="sc" href="#lien-he"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6h24v36H12z"/><path d="M17 12h14v8H17zM17 27h4M27 27h4M17 34h4M27 34h4"/></svg><small>07</small><h3>Lập dự toán xây dựng</h3><p>Dự toán sơ bộ miễn phí, nêu rõ phạm vi và hạng mục.</p><span class="go">Nhận tư vấn →</span></a><a class="sc sc-cta" href="#lien-he"><h3>Bạn cần tư vấn?</h3><p>Nhận dự toán sơ bộ miễn phí cho ngôi nhà của bạn.</p><span class="go">Liên hệ ngay →</span></a></div>
+</section>
+<section class="qt" id="quy-trinh">
+  <div class="sv-h rv"><div><p class="eyebrow" style="margin-bottom:16px">Quy trình</p><h2 class="dsp">4 bước <em>rõ ràng, minh bạch</em></h2></div><p class="qt-i">Từ khảo sát đến bàn giao, mỗi quyết định được thống nhất trên hồ sơ và khối lượng cụ thể.</p></div>
+  <div class="stg rv"><article class="st"><b>01</b><h3>Tư vấn &amp; khảo sát</h3><p>Tiếp nhận nhu cầu, hiện trạng và ngân sách dự kiến.</p></article><article class="st"><b>02</b><h3>Thiết kế &amp; dự toán</h3><p>Thống nhất phương án, vật tư, khối lượng và giá.</p></article><article class="st"><b>03</b><h3>Hợp đồng &amp; thi công</h3><p>Chốt phạm vi, tiến độ, tổ chức thực hiện và nghiệm thu từng giai đoạn.</p></article><article class="st"><b>04</b><h3>Bàn giao &amp; bảo hành</h3><p>Kiểm tra, bàn giao theo hồ sơ và đồng hành sau bàn giao.</p></article></div>
+  <div class="tmw rv"><p class="eyebrow">Đội ngũ</p><div class="tmg"><div class="tm"><span>Giám đốc</span><b>Bùi Đức Dũng</b></div><div class="tm"><span>Kỹ thuật</span><b>&nbsp;</b></div><div class="tm"><span>Vật tư</span><b>&nbsp;</b></div><div class="tm"><span>Kế toán</span><b>&nbsp;</b></div></div></div>
+</section>
+<section class="light cp" id="concept">
+  <p class="eyebrow" style="color:#5a564e">Concept Library</p>
+  <h2 class="dsp rv">Ý tưởng cho<br><em>ngôi nhà của bạn.</em></h2>
+  <p class="note">Các hình trong mục này là phối cảnh 3D minh họa, dùng để tham khảo phong cách và công năng, không phải ảnh công trình DG BUILD đã thi công.</p>
+  <div class="rail" tabindex="0" role="region" aria-label="Danh sách mẫu nhà, cuộn ngang">
+    <figure><div class="ph"><img src="assets/hero.webp" alt="Phối cảnh biệt thự nhiệt đới" loading="lazy"></div><figcaption><span>Biệt thự nhiệt đới</span><small>Biệt thự</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/villa-da-go.webp" alt="Phối cảnh biệt thự kính, đá và gỗ" loading="lazy"></div><figcaption><span>Biệt thự kính, đá và gỗ</span><small>Biệt thự</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/pho3.webp" alt="Phối cảnh nhà phố 3 tầng" loading="lazy"></div><figcaption><span>Nhà phố 3 tầng</span><small>Nhà phố</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/pho2.webp" alt="Phối cảnh nhà phố 2 tầng hiện đại" loading="lazy"></div><figcaption><span>Nhà phố 2 tầng hiện đại</span><small>Nhà phố</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/pho3-santhuong.webp" alt="Phối cảnh nhà phố có sân thượng xanh" loading="lazy"></div><figcaption><span>Nhà phố sân thượng xanh</span><small>Nhà phố</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/pho2-cong-go.webp" alt="Phối cảnh nhà phố 2 tầng cổng lam" loading="lazy"></div><figcaption><span>Nhà phố cổng lam</span><small>Nhà phố</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/cap4.webp" alt="Phối cảnh nhà cấp 4 mái Nhật" loading="lazy"></div><figcaption><span>Nhà cấp 4 mái Nhật</span><small>Nhà cấp 4</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/vuon.webp" alt="Phối cảnh nhà vườn mái dốc" loading="lazy"></div><figcaption><span>Nhà vườn mái dốc</span><small>Nhà vườn</small></figcaption></figure>
+    <figure><div class="ph"><img src="assets/vuon-chieu.webp" alt="Phối cảnh nhà vườn ánh đèn chiều" loading="lazy"></div><figcaption><span>Nhà vườn ánh đèn chiều</span><small>Nhà vườn</small></figcaption></figure>
+  </div>
+  <div class="cn rv">
+    <a href="#"><span>Nhà mái bằng một tầng: khi nào nên lựa chọn?</span><span>→</span></a>
+    <a href="#"><span>Mái Nhật và mái Thái: so sánh trước khi chọn</span><span>→</span></a>
+    <a href="#"><span>Chọn móng nhà: cần dữ liệu nền đất nào?</span><span>→</span></a>
+    <a href="#"><span>Nghiệm thu bàn giao nhà: chuẩn bị checklist gì?</span><span>→</span></a>
+  </div>
+</section>
+</main>
+
+<section class="cta-band" id="lien-he">
+  <div class="cb-in"><div><p class="eyebrow" style="color:rgba(255,255,255,.75);margin-bottom:16px">Bắt đầu câu chuyện ngôi nhà của bạn</p><h2 class="dsp">Nhận dự toán sơ bộ <em>miễn phí</em></h2><p>Gọi hoặc nhắn Zalo trong giờ làm việc 07:30–17:30, thứ 2 – thứ 7.</p></div>
+  <div class="cb-btn"><a class="btn btn-white" href="tel:0988699170">Gọi 0988 699 170</a><a class="btn btn-wline" href="https://zalo.me/0988699170" rel="noopener">Chat Zalo</a></div></div>
+</section>
+<footer class="ft">
+  <div class="ft-big" aria-label="DG BUILD">DG BUILD<span>.</span></div>
+  <div class="ft-g">
+    <div><h4>Hotline / Zalo</h4><a class="tel" href="tel:0988699170">0988 699 170</a><a href="mailto:contactdgbuild@gmail.com">contactdgbuild@gmail.com</a></div>
+    <div><h4>Văn phòng</h4><p>Công ty TNHH Tư vấn Thiết kế - Xây dựng DGBuild</p><p>23 Bửu Đoá, Phường Nam Nha Trang, Khánh Hòa</p><p>07:30–17:30, Thứ 2 – Thứ 7</p></div>
+    <div><h4>Khám phá</h4><a href="#cong-trinh">Công trình</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#concept">Concept &amp; cẩm nang</a></div>
+  </div>
+  <div class="ft-b"><span>© 2026 DG BUILD. Mã số thuế 4202033372.</span><span>Hình trong mục Concept là phối cảnh 3D minh họa.</span></div>
+</footer>
+
+<div class="fab" id="fab">
+  <div class="fab-m" id="fabM" role="menu"><a role="menuitem" href="https://zalo.me/0988699170" rel="noopener"><span>Chat Zalo<small>Nhắn nhanh trong giờ làm việc</small></span><span>→</span></a><a role="menuitem" href="tel:0988699170"><span>Gọi hotline<small>0988 699 170</small></span><span>→</span></a></div>
+  <button class="fab-t" id="fabT" type="button" aria-expanded="false" aria-controls="fabM"><i></i>Liên hệ</button>
+</div>
+
+<script>
+(function(){
+var d=document,h=d.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=function(){return innerWidth>860};
+var hd=d.getElementById('hd'),hero=d.getElementById('hero');
+/* mở màn */
+function ready(){h.classList.add('ready')}
+if(rm)ready();else{var rf=function(){setTimeout(ready,150)};(d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(rf);setTimeout(ready,1500)}
+/* chữ sáng dần */
+var mt=d.getElementById('manTxt'),words=[];
+mt.innerHTML=mt.textContent.split(/(\[\[.*?\]\])/).map(function(s){var a=/^\[\[/.test(s);s=s.replace(/^\[\[|\]\]$/g,'');return s.split(/\s+/).filter(Boolean).map(function(w){return '<span class="w'+(a?' acc':'')+'">'+w+'</span>'}).join(' ')}).join(' ');
+words=[].slice.call(mt.querySelectorAll('.w'));
+/* cuộn ngang */
+var hz=d.getElementById('cong-trinh'),st=d.getElementById('hzSt'),tr=d.getElementById('hzTr'),bar=st.querySelector('.hz-bar'),dist=0,pin=false;
+function measure(){pin=wide()&&!rm;if(!pin){hz.style.removeProperty('--hz-h');tr.style.transform='';return}
+ dist=Math.max(0,tr.scrollWidth-innerWidth);hz.style.setProperty('--hz-h',(dist+innerHeight)+'px')}
+addEventListener('resize',measure);addEventListener('load',measure);measure();
+[].forEach.call(tr.querySelectorAll('img'),function(i){i.addEventListener('load',measure)});
+var man=d.querySelector('.man'),ticking=false,timer;
+function clamp(x){return Math.max(0,Math.min(1,x))}
+function frame(){ticking=false;var y=scrollY,vh=innerHeight;
+ hd.classList.toggle('on',y>40);
+ var p=clamp(y/vh);hero.style.setProperty('--p',p.toFixed(4));
+ if(pin){var r=hz.getBoundingClientRect(),q=clamp(-r.top/(hz.offsetHeight-vh));tr.style.transform='translate3d('+(-q*dist).toFixed(1)+'px,0,0)';bar.style.setProperty('--hp',q.toFixed(4))}
+ if(wide()&&!rm){var m=man.getBoundingClientRect(),g=clamp(-m.top/(man.offsetHeight-vh)*1.25),n=Math.round(g*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<n)})}else words.forEach(function(w){w.classList.add('on')})}
+function onScroll(){h.classList.add('scrolling');clearTimeout(timer);timer=setTimeout(function(){h.classList.remove('scrolling')},120);if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',onScroll,{passive:true});frame();
+/* nút liên hệ */
+var fab=d.getElementById('fab'),ft=d.getElementById('fabT');
+function tg(o){fab.classList.toggle('open',o);ft.setAttribute('aria-expanded',o)}
+ft.onclick=function(){tg(!fab.classList.contains('open'))};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&fab.classList.contains('open')){tg(false);ft.focus()}});
+d.addEventListener('click',function(e){if(!fab.contains(e.target))tg(false)});
+/* hiện dần */
+var r=[].slice.call(d.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(e){o.observe(e)})}else r.forEach(function(e){e.classList.add('in')});
+})();
+</script>
+</body>
+</html>
