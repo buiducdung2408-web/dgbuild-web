@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DG BUILD – Bản xem thử v5</title>
@@ -308,6 +308,42 @@ html:not(.js) .man .w{opacity:1}
 .pj-c{background:linear-gradient(180deg,#1A1A1A,#141414)}
 @media(max-width:900px){.pj-img{padding:14px}.pj-img img{left:14px;top:14px;right:14px;bottom:14px;width:calc(100% - 28px);height:calc(100% - 28px)}.pj-img .fr{inset:6px}}
 .pj-note{margin:-4px 0 0;font:400 12.5px/1.5 var(--sans);color:#9A958B;letter-spacing:.02em}
+
+/* ===== v5.8: rà chữ chồng nhau + khối Quan điểm chuyên nghiệp ===== */
+.ln{padding-bottom:.14em;margin-bottom:0}
+.hero h1,.hero h1 .ln{line-height:1.1}
+.dsp{line-height:1.12}
+.pj-info h3{line-height:1.15}
+.sc h3,.st h3,.tm b{line-height:1.25}
+.pj-info .eyebrow{margin-top:clamp(70px,8vw,128px)}
+.pj-n{font-size:clamp(70px,7.5vw,130px)}
+.ft-big{line-height:1}
+.man{background:#101010;color:#fff;border-top:4px solid var(--red)}
+.man-st{padding:clamp(80px,10vw,150px) var(--pad)}
+.man-g{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:start}
+.man .eyebrow{color:var(--red2);font-weight:600;margin:0 0 20px}
+.man-bar{display:block;width:64px;height:4px;background:var(--red)}
+.man p.big{font:600 clamp(26px,3.4vw,56px)/1.22 var(--sans);letter-spacing:-.025em;max-width:26em;text-transform:none}
+.man .w{opacity:1}
+.man .w.acc{font-family:var(--sans);font-style:normal;font-size:1em;letter-spacing:-.025em;color:var(--red2);box-shadow:none;border-bottom:.08em solid var(--red2)}
+.man-sub{margin:clamp(22px,3vw,40px) 0 0;max-width:44ch;font-size:clamp(15px,1.25vw,18px);color:#B9B3A8}
+.man-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px);margin-top:clamp(48px,6vw,96px)}
+.man-p>div{border-top:1px solid rgba(255,255,255,.22);padding-top:22px}
+.man-p b{display:block;font:600 14px/1 var(--sans);letter-spacing:.16em;color:var(--red2);margin-bottom:16px}
+.man-p h3{font:600 clamp(19px,1.7vw,26px)/1.25 var(--sans);letter-spacing:-.01em;text-transform:uppercase;margin-bottom:10px}
+.man-p p{font-size:14.5px;color:#B9B3A8;max-width:34ch}
+@media(max-width:900px){.man-g{grid-template-columns:1fr}.man-p{grid-template-columns:1fr}}
+@media(max-width:700px){.hero-copy{bottom:96px}}
+
+/* v5.8b: Quan điểm trên nền đỏ, chữ rõ */
+section.man.light{background:var(--red);color:#fff;border-top:0}
+section.man.light .eyebrow{color:rgba(255,255,255,.85)}
+section.man.light .man-bar{background:#fff}
+section.man.light .w.acc{color:#fff;border-bottom:.09em solid #fff}
+section.man.light .man-sub{color:rgba(255,255,255,.82)}
+section.man.light .man-p>div{border-top-color:rgba(255,255,255,.35)}
+section.man.light .man-p b{color:#fff;opacity:.85}
+section.man.light .man-p p{color:rgba(255,255,255,.8)}
 </style>
 </head>
 <body>
@@ -347,8 +383,18 @@ html:not(.js) .man .w{opacity:1}
 
 <section class="light man" id="tuyen-ngon" aria-label="Quan điểm">
   <div class="man-st">
-    <p class="eyebrow">Quan điểm của DG BUILD</p>
-    <p class="big" id="manTxt">Một ngôi nhà bền không bắt đầu từ lớp hoàn thiện, mà từ [[nền móng đúng,]] hạng mục rõ ràng và vật tư minh bạch — để công trình đứng vững cùng nắng gió Nha Trang.</p>
+    <div class="man-g">
+      <div class="man-l"><p class="eyebrow">Quan điểm của DG BUILD</p><span class="man-bar" aria-hidden="true"></span></div>
+      <div class="man-r">
+        <p class="big" id="manTxt">Một ngôi nhà bền không bắt đầu từ lớp hoàn thiện, mà từ [[nền móng đúng,]] hạng mục rõ ràng và vật tư minh bạch.</p>
+        <p class="man-sub">Công trình cần đứng vững cùng nắng gió Nha Trang. Đó là điều DG BUILD cân nhắc ngay từ bản vẽ đầu tiên.</p>
+      </div>
+    </div>
+    <div class="man-p">
+      <div><b>01</b><h3>Nền móng đúng</h3><p>Phương án thiết kế và biện pháp thi công bám theo điều kiện khu đất.</p></div>
+      <div><b>02</b><h3>Hạng mục rõ ràng</h3><p>Phạm vi, khối lượng và tiến độ được thống nhất trên hồ sơ.</p></div>
+      <div><b>03</b><h3>Vật tư minh bạch</h3><p>Chủng loại vật tư được nêu cụ thể trong hồ sơ và báo giá.</p></div>
+    </div>
   </div>
 </section>
 
@@ -427,7 +473,7 @@ function frame(){ticking=false;var y=scrollY,vh=innerHeight;
  hd.classList.toggle('on',y>40);
  var p=clamp(y/vh);hero.style.setProperty('--p',p.toFixed(4));
  if(pin){var r=hz.getBoundingClientRect(),q=clamp(-r.top/(hz.offsetHeight-vh));tr.style.transform='translate3d('+(-q*dist).toFixed(1)+'px,0,0)';bar.style.setProperty('--hp',q.toFixed(4))}
- if(wide()&&!rm){var m=man.getBoundingClientRect(),g=clamp(-m.top/(man.offsetHeight-vh)*1.25),n=Math.round(g*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<n)})}else words.forEach(function(w){w.classList.add('on')})}
+ words.forEach(function(w){w.classList.add('on')})}
 function onScroll(){h.classList.add('scrolling');clearTimeout(timer);timer=setTimeout(function(){h.classList.remove('scrolling')},120);if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',onScroll,{passive:true});frame();
 /* nút liên hệ */
